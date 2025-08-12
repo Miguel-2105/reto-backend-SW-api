@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: SW api
+  description: |-
+    Proyecto con 3 endpoints principales para consulta personajes de Star Wars.
+
+    Some useful links:
+    - [API Star Wars](https://swapi.py4e.com/)
+    - [API OpenWeather](https://openweathermap.org/api)
+
+  contact:
+    email: miguel.inga.02@gmail.com
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.11
+servers:
+  - url: https://84wpd30pal.execute-api.us-east-1.amazonaws.com/
+tags:
+  - name: people
+    description: Todo sobre los personajes de Star Wars
+paths:
+  /people/fusionados/{id}:
+    get:
+      tags:
+        - people
+      summary: Obtener personaje fusionado por ID
+      description: Devuelve los datos fusionados de un personaje de Star Wars y su clima según el planeta hogar.
+      operationId: getPersonajeFusionado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID del personaje de Star Wars
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonajeFusionado'
+        '404':
+          description: Personaje no encontrado
+
+  /people/fusionados/historial:
+    get:
+      tags:
+        - people
+      summary: Obtener historial de personajes fusionados
+      description: Devuelve el historial de personajes fusionados almacenados en DynamoDB.
+      operationId: getPersonajesFusionadosHistorial
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PersonajeFusionado'
+        '404':
+          description: No se encontraron personajes
+
+components:
+  schemas:
+    PersonajeFusionado:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ca4bf573-16d3-4594-ac00-a58417f18864
+        nombre:
+          type: string
+          example: Luke Skywalker
+        anio_nacimiento:
+          type: string
+          example: 19BBY
+        color_ojos:
+          type: string
+          example: blue
+        color_cabello:
+          type: string
+          example: blond
+        talla:
+          type: string
+          example: 172
+        peso:
+          type: string
+          example: 77
+        color_piel:
+          type: string
+          example: fair
+        mundo_hogar:
+          type: string
+          example: https://swapi.py4e.com/api/planets/1/
+        url:
+          type: string
+          example: https://swapi.py4e.com/api/people/1/
+        clima_mundo_hogar:
+          type: object
+          properties:
+            temp:
+              type: number
+              example: 289.76
+            feels_like:
+              type: number
+              example: 289.62
+            temp_min:
+              type: number
+              example: 289.29
+            temp_max:
+              type: number
+              example: 289.76
+            pressure:
+              type: number
+              example: 1015
+            humidity:
+              type: number
+              example: 82
+            sea_level:
+              type: number
+              example: 1015
+            grnd_level:
+              type: number
+              example: 988
+      xml:
+        name: personajeFusionado

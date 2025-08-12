@@ -1,0 +1,8 @@
+insert-new-people:
+  handler: PEOPLENEW/src/handler.almacenarNuevaPersona
+  memorySize: 128
+  timeout: 30
+  events:
+    - httpApi:
+        path: /people
+        method: post

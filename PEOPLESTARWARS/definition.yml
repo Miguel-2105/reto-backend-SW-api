@@ -1,0 +1,17 @@
+get-sw-people-api:
+  handler: PEOPLESTARWARS/src/handler.ObtenerPersonajeSWFusionado
+  memorySize: 128
+  timeout: 30
+  events:
+    - httpApi:
+        path: /people/fusionados/{id}
+        method: get
+
+get-sw-people-dydb:
+  handler: PEOPLESTARWARS/src/handler.ObtenerPersonajesSWDyDB
+  memorySize: 128
+  timeout: 30
+  events:
+    - httpApi:
+        path: /people/fusionados/historial
+        method: get
