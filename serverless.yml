@@ -44,9 +44,18 @@ resources:
         AttributeDefinitions:
           - AttributeName: id
             AttributeType: S
+          - AttributeName: origen
+            AttributeType: S
         KeySchema:
           - AttributeName: id
             KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: origen-index
+            KeySchema:
+              - AttributeName: origen
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
 
 custom:
   esbuild:
